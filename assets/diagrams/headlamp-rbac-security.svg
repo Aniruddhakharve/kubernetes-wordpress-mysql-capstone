@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400">
+  <defs>
+    <filter id="glow-teal" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-orange" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#39c5cf"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0883e"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1100" height="400" rx="12" fill="#0d1117"/>
+  <rect x="1" y="1" width="1098" height="398" rx="11" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700">Headlamp Kubernetes Dashboard — RBAC Identity &amp; Least-Privilege Access Flow</text>
+  <text x="28" y="53" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11">Namespace: headlamp (Helm)  |  Default Broad cluster-admin Disabled  |  Verified via auth whoami &amp; auth can-i</text>
+
+  <!-- Live Status Pill -->
+  <rect x="914" y="18" width="158" height="24" rx="12" fill="#161b22" stroke="#39c5cf" stroke-width="1"/>
+  <circle cx="931" cy="30" r="4.5" fill="#39c5cf">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="943" y="34" fill="#39c5cf" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">RBAC ENFORCED</text>
+
+  <!-- Col 1: ServiceAccount Identities -->
+  <rect x="28" y="88" width="212" height="128" rx="8" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+  <rect x="36" y="89" width="196" height="3" rx="1.5" fill="#39c5cf"/>
+  <text x="42" y="114" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">headlamp-viewer SA</text>
+  <text x="42" y="132" fill="#39c5cf" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">Namespace: headlamp</text>
+  <text x="42" y="152" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Auth: Short-lived JWT Token</text>
+  <text x="42" y="170" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">kubectl create token</text>
+  <rect x="42" y="182" width="184" height="24" rx="4" fill="#0d1117" stroke="#39c5cf" stroke-opacity="0.5"/>
+  <text x="134" y="198" text-anchor="middle" fill="#39c5cf" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">LEAST-PRIVILEGE VIEWER</text>
+
+  <rect x="28" y="242" width="212" height="128" rx="8" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+  <rect x="36" y="243" width="196" height="3" rx="1.5" fill="#f0883e"/>
+  <text x="42" y="268" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">headlamp-admin SA</text>
+  <text x="42" y="286" fill="#f0883e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">Namespace: headlamp</text>
+  <text x="42" y="306" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Auth: Short-lived JWT Token</text>
+  <text x="42" y="324" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Isolated Lab Admin Identity</text>
+  <rect x="42" y="336" width="184" height="24" rx="4" fill="#0d1117" stroke="#f0883e" stroke-opacity="0.5"/>
+  <text x="134" y="352" text-anchor="middle" fill="#f0883e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">BREAK-GLASS LAB ADMIN</text>
+
+  <!-- Col 2: Headlamp UI -->
+  <rect x="290" y="138" width="186" height="182" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="298" y="139" width="170" height="3" rx="1.5" fill="#58a6ff"/>
+  <circle cx="460" cy="158" r="4" fill="#58a6ff">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="304" y="164" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">Headlamp UI</text>
+  <text x="304" y="182" fill="#58a6ff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">Helm Release (headlamp)</text>
+  <text x="304" y="204" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">In-cluster Web Dashboard</text>
+  <text x="304" y="222" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Forwards user Bearer</text>
+  <text x="304" y="238" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">token directly to API</text>
+  <rect x="304" y="256" width="158" height="48" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="314" y="274" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">Chart Hardening:</text>
+  <text x="314" y="292" fill="#c9d1d9" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">clusterRoleBinding=false</text>
+
+  <!-- Col 3: Kubernetes API Server -->
+  <rect x="526" y="128" width="212" height="202" rx="8" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+  <rect x="534" y="129" width="196" height="3" rx="1.5" fill="#bc8cff"/>
+  <text x="540" y="154" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">Kubernetes API Server</text>
+  <text x="540" y="172" fill="#bc8cff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">kube-apiserver (Control Plane)</text>
+
+  <rect x="540" y="188" width="184" height="54" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="550" y="206" fill="#f0f6fc" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">1. Authentication</text>
+  <text x="550" y="223" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">TokenReview Validation</text>
+  <text x="550" y="236" fill="#39c5cf" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">kubectl auth whoami</text>
+
+  <rect x="540" y="254" width="184" height="60" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="550" y="272" fill="#f0f6fc" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">2. RBAC Authorization</text>
+  <text x="550" y="289" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Evaluates ClusterRoleBindings</text>
+  <text x="550" y="304" fill="#bc8cff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">kubectl auth can-i --as=...</text>
+
+  <!-- Col 4: RBAC Policy Outcomes -->
+  <rect x="788" y="88" width="284" height="148" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="796" y="89" width="268" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="802" y="114" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">ClusterRole: headlamp-viewer</text>
+  <text x="802" y="133" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">ALLOW: get, list, watch</text>
+  <text x="802" y="151" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">core: pods, svc, ns, nodes, cm, events</text>
+  <text x="802" y="168" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">apps: deploy, rs, sts, ds | batch: jobs</text>
+  <rect x="802" y="182" width="256" height="40" rx="6" fill="#2d1317" stroke="#f85149"/>
+  <circle cx="817" cy="202" r="4" fill="#f85149">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="829" y="198" fill="#ff7b72" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">DENY: secrets (zero credential leak)</text>
+  <text x="829" y="214" fill="#ffa198" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">DENY: create, patch, update, delete</text>
+
+  <rect x="788" y="254" width="284" height="116" rx="8" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+  <rect x="796" y="255" width="268" height="3" rx="1.5" fill="#f0883e"/>
+  <text x="802" y="280" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">ClusterRole: cluster-admin</text>
+  <text x="802" y="299" fill="#f0883e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">ALLOW: Full Cluster Control (*)</text>
+  <text x="802" y="318" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Bound via headlamp-admin-binding</text>
+  <text x="802" y="336" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Scoped strictly to lab admin testing</text>
+  <text x="802" y="354" fill="#d29922" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Never used for routine read-only ops</text>
+
+  <!-- Animated Paths -->
+  <path d="M 240 152 L 265 152 L 265 198 L 287 198" fill="none" stroke="#39c5cf" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-teal)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#39c5cf" opacity="0" filter="url(#glow-teal)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 240 152 L 265 152 L 265 198 L 283 198"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 240 306 L 265 306 L 265 262 L 287 262" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-orange)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#f0883e" opacity="0" filter="url(#glow-orange)">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 240 306 L 265 306 L 265 262 L 283 262"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.0s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 476 229 L 523 229" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-gray)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.1s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#58a6ff" opacity="0">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 476 229 L 519 229"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 738 195 L 763 195 L 763 158 L 785 158" fill="none" stroke="#39c5cf" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-teal)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#39c5cf" opacity="0" filter="url(#glow-teal)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 738 195 L 763 195 L 763 158 L 781 158"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 738 265 L 763 265 L 763 308 L 785 308" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-orange)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#f0883e" opacity="0" filter="url(#glow-orange)">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 738 265 L 763 265 L 763 308 L 781 308"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.0s" repeatCount="indefinite"/>
+  </circle>
+</svg>

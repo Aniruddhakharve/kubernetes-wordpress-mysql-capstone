@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400">
+  <defs>
+    <filter id="glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-green" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-purple" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc8cff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1100" height="400" rx="12" fill="#0d1117"/>
+  <rect x="1" y="1" width="1098" height="398" rx="11" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700">Kubernetes WordPress + MySQL Capstone — Cluster Topology &amp; Data Paths</text>
+  <text x="28" y="53" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11">KIND my-cluster (v1.37.0)  |  Namespace: capstone  |  Docker Network: kind (172.19.0.0/16)</text>
+
+  <!-- Live Status Pill -->
+  <rect x="935" y="18" width="137" height="24" rx="12" fill="#161b22" stroke="#238636" stroke-width="1"/>
+  <circle cx="952" cy="30" r="4.5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="964" y="34" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">CLUSTER ACTIVE</text>
+
+  <!-- Container Box: KIND Cluster -->
+  <rect x="195" y="72" width="540" height="304" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="210" y="92" fill="#58a6ff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">KUBERNETES CLUSTER: my-cluster (namespace: capstone)</text>
+
+  <!-- Container Box: Docker Network External NFS -->
+  <rect x="762" y="72" width="314" height="304" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#238636" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="776" y="92" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">DOCKER NETWORK: kind (172.19.0.0/16)</text>
+
+  <!-- Card 1: Client / Browser -->
+  <rect x="24" y="152" width="138" height="122" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="32" y="153" width="122" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="93" y="179" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">Client / Browser</text>
+  <text x="93" y="199" text-anchor="middle" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10.5">HTTP :80</text>
+  <text x="93" y="217" text-anchor="middle" fill="#58a6ff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">NodePort :30080</text>
+  <rect x="42" y="233" width="102" height="24" rx="4" fill="#0d1117" stroke="#30363d"/>
+  <text x="93" y="249" text-anchor="middle" fill="#c9d1d9" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">/wp-login.php</text>
+
+  <!-- Card 2: WordPress Service + Deployment -->
+  <rect x="212" y="110" width="232" height="248" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="220" y="111" width="216" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="226" y="135" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">WordPress Tier</text>
+  <text x="226" y="151" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">svc/wordpress-service (TCP 80)</text>
+
+  <!-- Inner Pod 1 -->
+  <rect x="226" y="164" width="204" height="58" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="240" cy="182" r="4" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="252" y="186" fill="#f0f6fc" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">wordpress-pod-1</text>
+  <text x="236" y="203" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">init: wait-for-mysql | 100m-500m</text>
+  <text x="236" y="216" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">mount: /wp-content/uploads</text>
+
+  <!-- Inner Pod 2 -->
+  <rect x="226" y="232" width="204" height="58" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="240" cy="250" r="4" fill="#3fb950">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="252" y="254" fill="#f0f6fc" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">wordpress-pod-2</text>
+  <text x="236" y="271" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">RollingUpdate | HPA 2-5 replicas</text>
+  <text x="236" y="284" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9">mount: /wp-content/uploads</text>
+
+  <!-- ConfigMap & Secret Pill -->
+  <rect x="226" y="302" width="204" height="42" rx="6" fill="#0d1117" stroke="#388bfd" stroke-opacity="0.6"/>
+  <text x="236" y="319" fill="#58a6ff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">ConfigMap: wordpress-config</text>
+  <text x="236" y="335" fill="#d29922" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Secret: mysql-secret (gitignored)</text>
+
+  <!-- Card 3: MySQL StatefulSet (Top Right inside Cluster) -->
+  <rect x="498" y="110" width="220" height="126" rx="8" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+  <rect x="506" y="111" width="204" height="3" rx="1.5" fill="#bc8cff"/>
+  <circle cx="702" cy="130" r="4" fill="#bc8cff">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="512" y="135" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">MySQL 8.0 StatefulSet</text>
+  <text x="512" y="152" fill="#bc8cff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">mysql-0.mysql.capstone:3306</text>
+  <text x="512" y="169" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Headless Svc (clusterIP: None)</text>
+  <text x="512" y="185" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Probes: mysqladmin + SELECT 1</text>
+  <rect x="512" y="196" width="192" height="28" rx="4" fill="#0d1117" stroke="#bc8cff" stroke-opacity="0.6"/>
+  <text x="608" y="214" text-anchor="middle" fill="#e2c5ff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">PVC: mysql-storage (1Gi RWO)</text>
+
+  <!-- Card 4: NFS PV / PVC Binding (Bottom Right inside Cluster) -->
+  <rect x="498" y="252" width="220" height="106" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="506" y="253" width="204" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="512" y="276" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">Shared NFS Claim (RWX)</text>
+  <text x="512" y="294" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">PVC: wordpress-nfs-pvc (1Gi)</text>
+  <text x="512" y="311" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">PV: wordpress-nfs-pv (Retain)</text>
+  <text x="512" y="328" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">StorageClass: nfs-manual</text>
+  <text x="512" y="345" fill="#c9d1d9" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">mountOptions: nfsvers=4.1,tcp</text>
+
+  <!-- Card 5: NFS-Ganesha Container (External Docker Network) -->
+  <rect x="780" y="110" width="278" height="132" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="788" y="111" width="262" height="3" rx="1.5" fill="#3fb950"/>
+  <circle cx="1042" cy="130" r="4" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="794" y="135" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">NFS-Ganesha Server</text>
+  <text x="794" y="153" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10.5">172.19.0.10  |  TCP 2049</text>
+  <text x="794" y="172" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Export: /exports -&gt; /wordpress-uploads</text>
+  <text x="794" y="189" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">FSAL: VFS | SecType: sys (AUTH_SYS)</text>
+  <text x="794" y="206" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Squash: Root_Squash | Allow: 172.19/16</text>
+  <text x="794" y="226" fill="#d29922" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">User-space NFS (bypasses Docker kernel)</text>
+
+  <!-- Card 6: Docker Named Volume -->
+  <rect x="780" y="264" width="278" height="94" rx="8" fill="#161b22" stroke="#2ea043" stroke-width="1.5"/>
+  <rect x="788" y="265" width="262" height="3" rx="1.5" fill="#2ea043"/>
+  <text x="794" y="289" fill="#f0f6fc" font-family="Segoe UI, Roboto, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="700">Docker Volume: nfs-data</text>
+  <text x="794" y="308" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="10">Backing Filesystem: Linux ext4</text>
+  <text x="794" y="326" fill="#8b949e" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Avoids Windows 9P VFS file-handle limits</text>
+  <text x="794" y="344" fill="#c9d1d9" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5">Verified cross-replica media persistence</text>
+
+  <!-- Animated Flow Paths -->
+  <path d="M 162 213 L 210 213" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-blue)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.1s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#58a6ff" opacity="0" filter="url(#glow-blue)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" path="M 162 213 L 206 213"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 444 176 L 495 176" fill="none" stroke="#bc8cff" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-purple)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+  <text x="470" y="166" text-anchor="middle" fill="#bc8cff" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">SQL</text>
+  <circle r="4" fill="#bc8cff" opacity="0" filter="url(#glow-purple)">
+    <animateMotion dur="1.7s" repeatCount="indefinite" path="M 444 176 L 491 176"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.7s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 444 295 L 495 295" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-green)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <text x="470" y="285" text-anchor="middle" fill="#3fb950" font-family="Consolas, Menlo, Monaco, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">RWX</text>
+  <circle r="4" fill="#3fb950" opacity="0" filter="url(#glow-green)">
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 444 295 L 491 295"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 718 305 L 748 305 L 748 176 L 777 176" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-green)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#3fb950" opacity="0" filter="url(#glow-green)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 718 305 L 748 305 L 748 176 L 773 176"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M 919 242 L 919 261" fill="none" stroke="#2ea043" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-green)">
+    <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1s" repeatCount="indefinite"/>
+  </path>
+</svg>
